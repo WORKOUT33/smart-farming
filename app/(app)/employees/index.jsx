@@ -1,12 +1,12 @@
 import { View, Text } from "react-native";
 import React from "react";
 
-const Equipment = () => {
+const Employees = () => {
   return (
     <View>
-      <Text>Equipment</Text>
+      <Text>Employees</Text>
     </View>
   );
 };
 
-export default Equipment;
+export default Employees;

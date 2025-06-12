@@ -1,4 +1,4 @@
-const employees = [
+export const employees = [
   {
     employeeId: "EMP001",
     timestamp: "2025-06-09T08:00:00",
@@ -89,7 +89,7 @@ const employees = [
   },
 ];
 
-const equipment = [
+export const equipment = [
   {
     equipmentId: "EQP001",
     equipementName: "Tractor A1",
@@ -156,7 +156,7 @@ const equipment = [
   },
 ];
 
-const smartFence = [
+export const smartFence = [
   {
     deviceId: "FENCE001",
     timeStamp: "2025-06-09T05:30:00",
@@ -271,7 +271,7 @@ const smartFence = [
   },
 ];
 
-const surveillance = [
+export const surveillance = [
   {
     deviceId: "CAM001",
     timeStamp: "2025-06-09T06:15:00",
@@ -350,7 +350,7 @@ const surveillance = [
   },
 ];
 
-const irrigation = [
+export const irrigation = [
   {
     deviceId: "IRR001",
     timeStamp: "2025-06-09T06:00:00",
@@ -429,7 +429,7 @@ const irrigation = [
   },
 ];
 
-const alerts = [
+export const alerts = [
   {
     type: "low moisture",
     severity: "medium",
@@ -456,11 +456,11 @@ const alerts = [
   },
 ];
 
-export default {
-  employees,
-  equipment,
-  smartFence,
-  surveillance,
-  irrigation,
-  alerts,
-};
+// export default {
+//   employees,
+//   equipment,
+//   smartFence,
+//   surveillance,
+//   irrigation,
+//   alerts,
+// };

@@ -1,12 +1,12 @@
 import { View, Text } from "react-native";
 import React from "react";
 
-const Fence = () => {
+const Onboarding = () => {
   return (
     <View>
-      <Text>Fence</Text>
+      <Text>Onboarding</Text>
     </View>
   );
 };
 
-export default Fence;
+export default Onboarding;

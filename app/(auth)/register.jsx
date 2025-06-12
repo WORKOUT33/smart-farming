@@ -1,13 +1,12 @@
 import { View, Text } from "react-native";
 import React from "react";
 
-const Settings = () => {
+const Register = () => {
   return (
     <View>
-      <Text>Settings</Text>
+      <Text>Register</Text>
     </View>
   );
 };
 
-
-export default Settings;
+export default Register;
