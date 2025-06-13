@@ -35,7 +35,8 @@ export default function RootLayout(){
                     height: 60,
                     paddingBottom: 0,
                 },
-                tabBarActiveTintColor: theme.primary
+                tabBarActiveTintColor: theme.primary,
+                tabBarInactiveTintColor: "#888888"
             }}>
                 <Tabs.Screen 
                     name="index"
