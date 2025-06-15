@@ -1,7 +1,9 @@
-import { View, Text } from "react-native";
-import React, { useEffect } from "react";
-import { SplashScreen, Stack } from "expo-router";
+import { useEffect } from "react";
+import { Slot, SplashScreen } from "expo-router";
 import AppProvider from "../context/AppContext";
+import { useFonts } from "expo-font";
+import { View } from "react-native";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 const RootLayout = () => {
   const [fontsLoaded] = useFonts({
@@ -18,18 +20,16 @@ const RootLayout = () => {
     }
   }, [fontsLoaded]);
 
-  if (!fontsLoaded) {
-    return null;
-  }
+  if (!fontsLoaded) return null;
+
   return (
-    <Stack>
+    <SafeAreaProvider>
       <AppProvider>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="(auth)" options={{ headerShown: false }} />
-        <Stack.Screen name="(app)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" options={{ headerShown: false }} />
+        <View style={{ flex: 1 }}>
+          <Slot />
+        </View>
       </AppProvider>
-    </Stack>
+    </SafeAreaProvider>
   );
 };
 

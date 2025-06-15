@@ -286,10 +286,9 @@ export const surveillance = [
       motionDetection: true,
       audioRecording: false,
     },
-    imageSnapShotUrl:
-      "https://res.cloudinary.com/demo/image/upload/v1234567890/main_gate_snapshot.jpg",
+    imageSnapShotUrl: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
     videoUrl:
-      "https://res.cloudinary.com/demo/video/upload/v1234567890/main_gate_footage.mp4",
+      "https://res.cloudinary.com/demo/video/upload/v1622551234/elephants.mp4",
   },
   {
     deviceId: "CAM002",
@@ -305,10 +304,9 @@ export const surveillance = [
       motionDetection: true,
       audioRecording: true,
     },
-    imageSnapShotUrl:
-      "https://res.cloudinary.com/demo/image/upload/v1234567890/storage_snapshot.jpg",
+    imageSnapShotUrl: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
     videoUrl:
-      "https://res.cloudinary.com/demo/video/upload/v1234567890/storage_feed.mp4",
+      "https://res.cloudinary.com/demo/video/upload/v1622551234/elephants.mp4",
   },
   {
     deviceId: "CAM003",
@@ -324,10 +322,9 @@ export const surveillance = [
       motionDetection: false,
       audioRecording: false,
     },
-    imageSnapShotUrl:
-      "https://res.cloudinary.com/demo/image/upload/v1234567890/irrigation_snapshot.jpg",
+    imageSnapShotUrl: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
     videoUrl:
-      "https://res.cloudinary.com/demo/video/upload/v1234567890/irrigation_clip.mp4",
+      "https://res.cloudinary.com/demo/video/upload/v1622551234/elephants.mp4",
   },
   {
     deviceId: "CAM004",
@@ -343,10 +340,9 @@ export const surveillance = [
       motionDetection: true,
       audioRecording: true,
     },
-    imageSnapShotUrl:
-      "https://res.cloudinary.com/demo/image/upload/v1234567890/machinery_snapshot.jpg",
+    imageSnapShotUrl: "https://res.cloudinary.com/demo/image/upload/sample.jpg",
     videoUrl:
-      "https://res.cloudinary.com/demo/video/upload/v1234567890/machinery_security.mp4",
+      "https://res.cloudinary.com/demo/video/upload/v1622551234/elephants.mp4",
   },
 ];
 

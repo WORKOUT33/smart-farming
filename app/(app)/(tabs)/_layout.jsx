@@ -8,16 +8,13 @@ export default function Layout() {
     <Tabs
       screenOptions={{
         tabBarLabelStyle: styles.tabLabel,
-        tabBarStyle: {
-          height: 60,
-          paddingBottom: 0,
-        },
         tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: "#888888",
+        headerShown: false,
       }}
     >
       <Tabs.Screen
-        name="index"
+        name="dashboard"
         options={{
           title: "Dashborad",
           tabBarLabel: "Home",
