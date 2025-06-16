@@ -11,6 +11,9 @@ export default function Layout() {
         tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: "#888888",
         headerShown: false,
+        tabBarStyle:{
+          height: 66
+        }
       }}
     >
       <Tabs.Screen
