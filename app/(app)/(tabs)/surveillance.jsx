@@ -109,7 +109,7 @@ const Surveillance = () => {
     >
       <SectionHeader
         title="Live Cameras"
-        onPress={() => router.push("/surveillance/camera/list")}
+        onPress={() => router.push("/surveillance/camera/")}
       />
       <FlatList
         data={surveillance}
@@ -122,7 +122,7 @@ const Surveillance = () => {
 
       <SectionHeader
         title="Smart Fence"
-        onPress={() => router.push("/surveillance/fence/list")}
+        onPress={() => router.push("/surveillance/fence/")}
       />
       <FlatList
         data={smartFence}
@@ -135,7 +135,7 @@ const Surveillance = () => {
 
       <SectionHeader
         title="Equipment Location"
-        onPress={() => router.push("/surveillance/equipment/list")}
+        onPress={() => router.push("/surveillance/equipment/")}
       />
       <FlatList
         data={equipment}
@@ -186,7 +186,6 @@ const styles = StyleSheet.create({
     backgroundColor: theme.background,
     flex: 1,
     paddingHorizontal: 10,
-    marginTop: 30,
   },
   contentContainer: {
     paddingBottom: 24,
