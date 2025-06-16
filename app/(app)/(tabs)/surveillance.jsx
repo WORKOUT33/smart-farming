@@ -1,4 +1,5 @@
-import { useContext } from "react";
+// Redesigned Surveillance screen with horizontally scrollable card sections
+import { useContext, useRef } from "react";
 import {
   View,
   Text,
@@ -17,19 +18,12 @@ import {
   MaterialCommunityIcons,
   Entypo,
 } from "@expo/vector-icons";
-import { useRef } from "react";
 
 const Surveillance = () => {
   const { surveillance, smartFence, equipment, alerts } =
     useContext(AppContext);
   const router = useRouter();
-
   const fadeAnim = useRef(new Animated.Value(0)).current;
-
-  const handleCameraPress = (id) => router.push(`/surveillance/camera/${id}`);
-  const handleFencePress = (id) => router.push(`/surveillance/fence/${id}`);
-  const handleEquipmentPress = (id) =>
-    router.push(`/surveillance/equipment/${id}`);
 
   Animated.timing(fadeAnim, {
     toValue: 1,
@@ -37,23 +31,73 @@ const Surveillance = () => {
     useNativeDriver: true,
   }).start();
 
-  const renderCameraItem = ({ item: cam }) => (
+  const SectionHeader = ({ title, onPress }) => (
+    <View style={styles.sectionHeader}>
+      <Text style={styles.sectionTitle}>{title}</Text>
+      <TouchableOpacity onPress={onPress}>
+        <Text style={styles.viewAll}>View All</Text>
+      </TouchableOpacity>
+    </View>
+  );
+
+  const renderCameraCard = ({ item }) => (
     <TouchableOpacity
-      key={cam.deviceId}
-      onPress={() => handleCameraPress(cam.deviceId)}
+      onPress={() => router.push(`/surveillance/camera/${item.deviceId}`)}
       style={styles.cameraCard}
     >
-      <Image source={{ uri: cam.imageSnapShotUrl }} style={styles.snapshot} />
+      <Image source={{ uri: item.imageSnapShotUrl }} style={styles.snapshot} />
       <Text style={styles.title} numberOfLines={1}>
-        {cam.location.cameraName}
+        {item.location.cameraName}
       </Text>
       <Text
         style={[
           styles.status,
-          { color: cam.cameraStatus.online ? theme.accent : theme.alert },
+          {
+            color: item.cameraStatus.online ? theme.accent : theme.alert,
+          },
         ]}
       >
-        {cam.cameraStatus.online ? "Online" : "Offline"}
+        {item.cameraStatus.online ? "Online" : "Offline"}
+      </Text>
+    </TouchableOpacity>
+  );
+
+  const renderFenceCard = ({ item }) => (
+    <TouchableOpacity
+      onPress={() => router.push(`/surveillance/fence/${item.deviceId}`)}
+      style={styles.deviceCard}
+    >
+      <MaterialCommunityIcons name="fence" size={24} color={theme.accent} />
+      <Text style={styles.title}>{item.location.fenceSection}</Text>
+      <Text
+        style={{
+          color:
+            item.detection.intrusionDetected ||
+            item.fenceStatus.integrity !== "intact"
+              ? theme.alert
+              : theme.textSecondary,
+          fontSize: 12,
+        }}
+      >
+        {item.detection.intrusionDetected ? "Intrusion detected" : "Secure"}
+      </Text>
+    </TouchableOpacity>
+  );
+
+  const renderEquipmentCard = ({ item }) => (
+    <TouchableOpacity
+      onPress={() => router.push(`/surveillance/equipment/${item.equipmentId}`)}
+      style={styles.deviceCard}
+    >
+      <FontAwesome5 name="tractor" size={18} color={theme.accent} />
+      <Text style={styles.title}>{item.equipementName}</Text>
+      <Text
+        style={{
+          color: item.goefencing.insideWorkArea ? theme.accent : theme.alert,
+          fontSize: 12,
+        }}
+      >
+        {item.goefencing.insideWorkArea ? "Inside work area" : "Outside zone"}
       </Text>
     </TouchableOpacity>
   );
@@ -63,75 +107,44 @@ const Surveillance = () => {
       style={styles.container}
       contentContainerStyle={styles.contentContainer}
     >
-      <Text style={styles.sectionTitle}>Live Cameras</Text>
+      <SectionHeader
+        title="Live Cameras"
+        onPress={() => router.push("/surveillance/camera/list")}
+      />
       <FlatList
         data={surveillance}
-        renderItem={renderCameraItem}
-        keyExtractor={(item) => item.deviceId}
+        renderItem={renderCameraCard}
         horizontal
+        keyExtractor={(item) => item.deviceId}
         showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingVertical: 6 }}
+        contentContainerStyle={styles.horizontalList}
       />
 
-      <Text style={styles.sectionTitle}>Smart Fence</Text>
-      {smartFence.map((fence) => (
-        <TouchableOpacity
-          key={fence.deviceId}
-          onPress={() => handleFencePress(fence.deviceId)}
-          style={styles.card}
-        >
-          <View style={styles.cardIconWrapper}>
-            <MaterialCommunityIcons
-              name="fence"
-              size={20}
-              color={theme.accent}
-            />
-          </View>
-          <View style={styles.cardTextWrapper}>
-            <Text style={styles.title}>{fence.location.fenceSection}</Text>
-            <Text
-              style={{
-                color:
-                  fence.detection.intrusionDetected ||
-                  fence.fenceStatus.integrity !== "intact"
-                    ? theme.alert
-                    : theme.textSecondary,
-              }}
-            >
-              {fence.detection.intrusionDetected
-                ? "Intrusion detected"
-                : "Secure"}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      ))}
+      <SectionHeader
+        title="Smart Fence"
+        onPress={() => router.push("/surveillance/fence/list")}
+      />
+      <FlatList
+        data={smartFence}
+        renderItem={renderFenceCard}
+        horizontal
+        keyExtractor={(item) => item.deviceId}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.horizontalList}
+      />
 
-      <Text style={styles.sectionTitle}>Equipment Location</Text>
-      {equipment.map((eq) => (
-        <TouchableOpacity
-          key={eq.equipmentId}
-          onPress={() => handleEquipmentPress(eq.equipmentId)}
-          style={styles.card}
-        >
-          <View style={styles.cardIconWrapper}>
-            <FontAwesome5 name="tractor" size={18} color={theme.accent} />
-          </View>
-          <View style={styles.cardTextWrapper}>
-            <Text style={styles.title}>{eq.equipementName}</Text>
-            <Text
-              style={{
-                color: eq.goefencing.insideWorkArea
-                  ? theme.accent
-                  : theme.alert,
-              }}
-            >
-              {eq.goefencing.insideWorkArea
-                ? "Inside work area"
-                : "Outside zone"}
-            </Text>
-          </View>
-        </TouchableOpacity>
-      ))}
+      <SectionHeader
+        title="Equipment Location"
+        onPress={() => router.push("/surveillance/equipment/list")}
+      />
+      <FlatList
+        data={equipment}
+        renderItem={renderEquipmentCard}
+        horizontal
+        keyExtractor={(item) => item.equipmentId}
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.horizontalList}
+      />
 
       <Text style={styles.sectionTitle}>Alerts</Text>
       {alerts
@@ -178,58 +191,56 @@ const styles = StyleSheet.create({
   contentContainer: {
     paddingBottom: 24,
   },
+  sectionHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginTop: 16,
+  },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "700",
-    marginTop: 16,
-    marginBottom: 6,
     color: theme.textPrimary,
   },
-  card: {
-    backgroundColor: theme.cardBackground,
-    borderRadius: 12,
+  viewAll: {
+    color: theme.info,
+    fontWeight: "500",
+    fontSize: 14,
+  },
+  horizontalList: {
     paddingVertical: 8,
-    paddingHorizontal: 10,
-    marginBottom: 8,
-    flexDirection: "row",
-    alignItems: "center",
-    elevation: 2,
   },
   cameraCard: {
     backgroundColor: theme.cardBackground,
     borderRadius: 10,
-    padding: 8,
+    padding: 10,
     marginRight: 10,
     width: 160,
     alignItems: "center",
   },
-
-  cardTextWrapper: {
-    flex: 1,
-    marginLeft: 10,
-  },
-  cardIconWrapper: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: theme.surface,
-    alignItems: "center",
-    justifyContent: "center",
+  snapshot: {
+    width: "100%",
+    height: 80,
+    borderRadius: 6,
   },
   title: {
     fontSize: 14,
     fontWeight: "600",
     color: theme.textPrimary,
     marginTop: 4,
+    textAlign: "center",
   },
   status: {
     fontSize: 12,
     marginTop: 2,
   },
-  snapshot: {
-    width: "100%",
-    height: 80,
-    borderRadius: 6,
+  deviceCard: {
+    backgroundColor: theme.cardBackground,
+    borderRadius: 10,
+    padding: 10,
+    marginRight: 10,
+    width: 140,
+    alignItems: "center",
   },
   alertCard: {
     backgroundColor: theme.cardBackground,
