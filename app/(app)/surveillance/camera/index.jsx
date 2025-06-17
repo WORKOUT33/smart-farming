@@ -14,10 +14,6 @@ import { AppContext } from "../../../../context/AppContext";
 import { Ionicons } from "@expo/vector-icons";
 import theme from "../../../../constants/theme";
 
-export const options = {
-  headerShown: false,
-};
-
 const CameraList = () => {
   const { surveillance } = useContext(AppContext);
   const router = useRouter();

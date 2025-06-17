@@ -11,6 +11,9 @@ import {
 export const AppContext = createContext();
 
 const AppProvider = ({ children }) => {
+  const getCameraById = (id) => {
+    return surveillance.find((cam) => cam.deviceId === id);
+  };
   const value = {
     employees,
     equipment,
@@ -18,6 +21,7 @@ const AppProvider = ({ children }) => {
     surveillance,
     irrigation,
     alerts,
+    getCameraById,
   };
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 };

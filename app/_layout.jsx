@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { Slot, SplashScreen } from "expo-router";
 import AppProvider from "../context/AppContext";
 import { useFonts } from "expo-font";
-import { View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 const RootLayout = () => {
   const [fontsLoaded] = useFonts({
@@ -23,13 +23,15 @@ const RootLayout = () => {
   if (!fontsLoaded) return null;
 
   return (
-    <SafeAreaProvider>
-      <AppProvider>
-        <SafeAreaView style={{ flex: 1}}>
-          <Slot />
-        </SafeAreaView>
-      </AppProvider>
-    </SafeAreaProvider>
+    <GestureHandlerRootView>
+      <SafeAreaProvider>
+        <AppProvider>
+          <SafeAreaView style={{ flex: 1 }}>
+            <Slot />
+          </SafeAreaView>
+        </AppProvider>
+      </SafeAreaProvider>
+    </GestureHandlerRootView>
   );
 };
 

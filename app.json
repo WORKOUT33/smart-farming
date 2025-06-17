@@ -3,7 +3,8 @@
     "scheme": "acme",
     "plugins": [
       "expo-router",
-      "expo-font"
+      "expo-font",
+      "expo-video"
     ],
     "name": "smart-farming-app",
     "slug": "smart-farming-app"
