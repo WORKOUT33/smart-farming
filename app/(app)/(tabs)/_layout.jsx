@@ -1,6 +1,6 @@
-import { Tabs } from "expo-router";
+import { Tabs, useRouter } from "expo-router";
 import theme from "./../../../constants/theme";
-import { StyleSheet } from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function Layout() {
@@ -11,9 +11,9 @@ export default function Layout() {
         tabBarActiveTintColor: theme.primary,
         tabBarInactiveTintColor: "#888888",
         headerShown: false,
-        tabBarStyle:{
-          height: 66
-        }
+        tabBarStyle: {
+          height: 66,
+        },
       }}
     >
       <Tabs.Screen

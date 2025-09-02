@@ -4,6 +4,7 @@ import AppProvider from "../context/AppContext";
 import { useFonts } from "expo-font";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { StyleSheet } from "react-native";
 
 const RootLayout = () => {
   const [fontsLoaded] = useFonts({
@@ -23,10 +24,10 @@ const RootLayout = () => {
   if (!fontsLoaded) return null;
 
   return (
-    <GestureHandlerRootView>
+    <GestureHandlerRootView style={styles.container}>
       <SafeAreaProvider>
         <AppProvider>
-          <SafeAreaView style={{ flex: 1 }}>
+          <SafeAreaView style={styles.safeArea}>
             <Slot />
           </SafeAreaView>
         </AppProvider>
@@ -34,5 +35,18 @@ const RootLayout = () => {
     </GestureHandlerRootView>
   );
 };
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    // Global font family override - this ensures all text uses Outfit by default
+    fontFamily: "outf-r",
+  },
+  safeArea: {
+    flex: 1,
+    // Additional font family override for SafeAreaView
+    fontFamily: "outf-r",
+  },
+});
 
 export default RootLayout;

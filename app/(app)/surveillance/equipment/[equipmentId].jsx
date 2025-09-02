@@ -1,14 +1,14 @@
 import { View, Text, StyleSheet } from "react-native";
 import React, { useContext } from "react";
 
-import { useSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { AppContext } from "../../../../context/AppContext";
 import theme from "../../../../constants/theme";
 import MapView, { Marker } from "react-native-maps";
 
 const EquipmentDetail = () => {
   const { equipment } = useContext(AppContext);
-  const { equipmentId } = useSearchParams();
+  const { equipmentId } = useLocalSearchParams();
   const item = equipment.find((item) => item.id === equipmentId);
 
   if (!item) {

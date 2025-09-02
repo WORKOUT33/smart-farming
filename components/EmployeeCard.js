@@ -1,131 +1,121 @@
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, TouchableOpacity, Image } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import { useRouter } from "expo-router";
 import theme from "../constants/theme";
 
-const getStatusColor = (status) => {
-  switch (status) {
-    case "working":
-      return theme.primary; // Green 800
-    case "idle":
-      return theme.warning; // Amber 800
-    case "off-duty":
-      return theme.textSecondary; // Blue Grey
-    default:
-      return theme.info; // Blue 600
-  }
-};
-
+/**
+ * A card component to display a summary of employee information.
+ * Pressing the card navigates to the employee's detailed profile.
+ * @param {object} props - Component props.
+ * @param {object} props.employee - The employee data to display.
+ */
 const EmployeeCard = ({ employee }) => {
-  const { name, role, shift } = employee.employeeInfo;
-  const { status, currentTask, assignedZone } = employee.workStatus;
-  const { checkInTime, checkOutTime, method, location, hoursWorked } =
-    employee.attendance;
+  const router = useRouter();
+
+  // Data structure from the design for clarity
+  const {
+    id,
+    name,
+    role,
+    task,
+    location,
+    lastCheckIn = "08:00",
+    shift,
+    image,
+  } = employee;
+
+  // Navigate to the specific employee's profile page
+  const handlePress = () => {
+    router.push(`/employees/${id}`);
+  };
 
   return (
-    <View style={styles.card}>
-      <View style={styles.headerRow}>
-        <Text style={styles.name}>{name}</Text>
-        <View
-          style={[
-            styles.statusBadge,
-            { backgroundColor: getStatusColor(status) },
-          ]}
-        >
-          <Text style={styles.statusText}>{status.toUpperCase()}</Text>
+    <TouchableOpacity onPress={handlePress} style={styles.card}>
+      <View style={styles.mainContent}>
+        {/* Avatar */}
+        <View style={styles.avatar}>
+          {image ? (
+            <Image source={{ uri: image }} style={styles.avatarImage} />
+          ) : (
+            <Ionicons name="person" size={24} color="#FFFFFF" />
+          )}
+        </View>
+
+        {/* Employee Info */}
+        <View style={styles.infoContainer}>
+          <Text style={styles.name}>{name}</Text>
+          <Text style={styles.role}>{role}</Text>
+          <Text style={styles.details}>Task: {task}</Text>
+          <Text style={styles.details}>Location: {location}</Text>
         </View>
       </View>
 
-      <Text style={styles.role}>
-        {role} - {shift} Shift
-      </Text>
-      <Text style={styles.task}>
-        Task: {currentTask || "-"} | Zone: {assignedZone || "-"}
-      </Text>
-
-      <View style={styles.row}>
-        <Text style={styles.label}>Check-In:</Text>
-        <Text style={styles.value}>
-          {new Date(checkInTime).toLocaleTimeString()}
-        </Text>
+      {/* Right side content */}
+      <View style={styles.rightContent}>
+        <Text style={styles.details}>Last Check-in: {lastCheckIn}</Text>
+        <Text style={styles.details}>Shift: {shift}</Text>
       </View>
-      {checkOutTime ? (
-        <View style={styles.row}>
-          <Text style={styles.label}>Check-Out:</Text>
-          <Text style={styles.value}>
-            {new Date(checkOutTime).toLocaleTimeString()}
-          </Text>
-        </View>
-      ) : null}
-
-      <View style={styles.row}>
-        <Text style={styles.label}>Method:</Text>
-        <Text style={styles.value}>
-          {method} @ {location}
-        </Text>
-      </View>
-      <View style={styles.row}>
-        <Text style={styles.label}>Hours Worked:</Text>
-        <Text style={styles.value}>{hoursWorked} hrs</Text>
-      </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: theme.cardBackground,
-    padding: 15,
-    borderRadius: 9,
-    marginBottom: 15,
-    shadowColor: "#000",
-    shadowOpacity: 0.05,
-    shadowOffset: {
-      width: 0,
-      height: 2,
-    },
-    shadowRadius: 5,
-    elevation: 2,
-  },
-  headerRow: {
+    backgroundColor: theme.cardBackground, // from theme.js
+    borderRadius: 12,
+    padding: 16,
+    marginBottom: 12,
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 10,
+    // Shadow properties from the design system
+    shadowColor: "#000",
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  mainContent: {
+    flexDirection: "row",
+    alignItems: "center",
+    flex: 1,
+  },
+  avatar: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: theme.primary, // from theme.js
+    alignItems: "center",
+    justifyContent: "center",
+    marginRight: 12,
+    overflow: "hidden",
+  },
+  avatarImage: {
+    width: "100%",
+    height: "100%",
+    borderRadius: 24,
+  },
+  infoContainer: {
+    flex: 1,
   },
   name: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: theme.textPrimary,
-  },
-  statusBadge: {
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: 11,
-  },
-  statusText: {
-    color: "#fff",
-    fontWeight: "600",
-    fontSize: 12,
+    fontSize: 16,
+    fontWeight: "600", // semibold
+    color: theme.textPrimary, // from theme.js
+    marginBottom: 2,
   },
   role: {
-    color: theme.textSecondary,
     fontSize: 14,
-    marginTop: 4,
-    marginBottom: 6,
+    color: theme.textSecondary, // from theme.js
+    marginBottom: 4,
   },
-  task: {
-    marginBottom: 8,
-    color: theme.textPrimary,
-  },
-  row: {
-    flexDirection: "row",
-    marginTop: 4,
-  },
-  label: {
-    width: 100,
+  details: {
+    fontSize: 12,
     color: theme.textSecondary,
+    lineHeight: 16,
   },
-  value: {
-    color: theme.textPrimary,
+  rightContent: {
+    alignItems: "flex-end",
   },
 });
 
